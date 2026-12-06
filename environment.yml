@@ -1,0 +1,26 @@
+# Versions are those of the environment in which the thesis reference outputs were produced.
+# Tested on macOS (Apple silicon); the same versions are available for Linux.
+#   conda env create -f environment.yml && conda activate uhe-dis-repro && pip install -e .
+name: uhe-dis-repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.14
+  - lhapdf=6.5.5
+  # numba's compiler (the llvmlite wheel) fails to load against newer libc++ builds on macOS
+  - libcxx=21.1.8
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - scipy==1.17.1
+      - yadism==0.13.10
+      - eko==0.15.3
+      - adani==1.0.6
+      - LeProHQ==0.2.5
+      - numba==0.61.2
+      - llvmlite==0.44.0
+      - pandas==2.3.3
+      - rich==12.6.0
+      - PyYAML==6.0.3
+      - matplotlib==3.10.8
+      - pytest

@@ -1,0 +1,17 @@
+# generated outputs, caches and scratch
+outputs/
+cache/
+scratch/
+archive/
+*.npz
+!tests/fixtures/**/*.npz
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# machine
+.DS_Store
+.vscode/

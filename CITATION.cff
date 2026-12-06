@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis below."
+title: "uhe-dis-repro: charged current neutrino DIS at 50-500 PeV with YADISM and POWHEG"
+type: software
+authors:
+  - family-names: "Hernandez Sainz"
+    given-names: Paulina
+license: MIT
+repository-code: "https://github.com/pauhsainz/uhe-dis-repro"
+version: "1.0.0"
+preferred-citation:
+  type: thesis
+  thesis-type: "MSc thesis"
+  title: "Ultra High Energy Neutrino Deep Inelastic Scattering Simulations"
+  authors:
+    - family-names: "Hernandez Sainz"
+      given-names: Paulina
+  institution:
+    name: "University of Amsterdam and Vrije Universiteit Amsterdam"
+  year: 2026
+  month: 12

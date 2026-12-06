@@ -1,0 +1,56 @@
+# YADISM theory card of the thesis calculations.
+#
+# Started from an NNPDF theory card: ID, Comments and the evolution settings (Q0, ModEv,
+# IterEv, nf0, nfref) are left over from it and do not change the results here.
+# Overwritten for every run by uhedis.structure_functions.theory_card:
+#   PTO        the perturbative order of Settings (1 = NLO in the thesis), not the 2 below
+#   XIR, XIF   multiplied by the scale factors xi_r, xi_f
+#   mt         1e7 GeV for the baseline (top decoupled); 172.5 is used only by the top options
+#   FNS, NfFF  FFNS with five flavours for the top options
+# The physics of Table tab:matched: ZM-VFNS, alpha_s(M_Z) = 0.118, m_b = 4.92 GeV, full CKM
+# (row by row), TMC = 1, M_W and G_F as in the POWHEG cards, MP = 0.938 GeV.
+ID: 41_000_000
+Comments: NNPDF4.1 NNLO QCD-only
+PTO: 2
+DAMP: 0
+FNS: ZM-VFNS
+nf0: 4
+nfref: 5
+n3lo_cf_variation: 0
+IC: 1
+Q0: 1.65
+ModEv: EXA
+IterEv: 60
+XIR: 1.0
+XIF: 1.0
+NfFF: 5
+QED: 0
+HQ: POLE
+mc: 1.51
+Qmc: 1.502
+kcThr: 1.0
+mb: 4.92
+Qmb: 4.936
+kbThr: 1.0
+mt: 172.5
+Qmt: 172.5
+ktThr: 1.0
+CKM:
+- 0.97446
+- 0.226
+- 3.82e-3
+- 0.221
+- 0.975
+- 41.1e-3
+- 8.6e-3
+- 41.5e-3
+- 1.010
+MZ: 91.1880
+MW: 80.385
+GF: 1.16637e-05
+SIN2TW: 0.2312
+TMC: 1
+MP: 0.938
+Qref: 91.1880
+alphas: 0.118
+alphaqed: 0.00781751

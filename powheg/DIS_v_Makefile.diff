@@ -1,0 +1,58 @@
+diff --git a/DIS_v/Makefile b/DIS_v/Makefile
+index a8d5d57..cf7b80a 100644
+--- a/DIS_v/Makefile
++++ b/DIS_v/Makefile
+@@ -1,8 +1,6 @@
+ #-*- Makefile -*-
+ ###USER specific 
+-POWHEGPATH=$(PWD)/..
+-POWHEGPATH = $(HOME)/work/POWHEG/RES
+-POWHEGPATH=/Users/krack/POWHEG-BOX-RES
++POWHEGPATH=/path/to/POWHEG-BOX-RES/
+ LHAPDF_CONFIG=$(shell which lhapdf-config)
+ FASTJET_CONFIG=$(shell which fastjet-config)
+ PYTHIA8_CONFIG=$(shell which pythia8-config)
+@@ -18,11 +16,12 @@ COMPILER=gfortran
+ #ANALYSIS=eic
+ ANALYSIS=dummy
+ ANALYSIS=flux
++ANALYSIS=forwardhadron
+ 
+ ifeq ("$(COMPILER)","gfortran")	
+-F77= gfortran -fno-automatic 	-ffixed-line-length-none
+-CC=gcc-13
+-CXX=g++-13
++F77=gfortran -fno-automatic 	-ffixed-line-length-none
++CC=gcc
++CXX=g++
+ ## NOTE: -fbounds-check sometimes causes a compilation error
+ ## due to non-lazy evaluation of boolean in gfortran.
+ # FFLAGS= -Wall -Wimplicit-interface
+@@ -48,7 +47,7 @@ UNAME_S := $(shell uname -s)
+ ifeq ($(UNAME_S),Darwin)
+ STD=-lc++
+ endif
+-ifeq ("$(shell whoami)","krack")
++ifeq ("$(shell whoami)","your-user-name")
+ STD=-lstdc++
+ endif
+ 
+@@ -95,6 +94,9 @@ else
+         ifeq ("$(ANALYSIS)","flux")
+                 PWHGANAL+=pwhg_analysis_flux.o
+         endif
++        ifeq ("$(ANALYSIS)","forwardhadron")
++                PWHGANAL+=pwhg_analysis_forwardhadron.o
++        endif
+ endif
+ 
+ PWHGANAL+=multi_plot.o 
+@@ -135,6 +137,8 @@ PWHG=pwhg_main.o pwhg_init.o bbinit.o btilde.o lhefwrite.o		\
+ 	convert_coup.o utils.o bra_ket_subroutines.o elliptc_fns.o $(AMP)
+ 
+ 
++all: pwhg_main lhef_analysis main-PYTHIA8-lhef
++
+ # target to generate LHEF output
+ pwhg_main: amplitude-files/libamplitude.a $(PWHG)
+ 	$(FF) $(patsubst %,$(OBJ)/%,$(PWHG)) $(LIBS) $(LIBSAMP) $(LIBSFASTJET) $(STATIC) -o $@

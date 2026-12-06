@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uhedis"
+version = "1.0.0"
+description = "Charged current neutrino DIS at 50-500 PeV: YADISM calculator, uncertainties and the POWHEG inputs of an MSc thesis"
+requires-python = ">=3.11"
+# LHAPDF and its Python module come from conda (environment.yml); they are not on PyPI.
+dependencies = ["numpy", "scipy", "PyYAML", "yadism", "eko"]
+
+[tool.setuptools]
+packages = ["uhedis"]
+
+[tool.setuptools.package-data]
+uhedis = ["theory_card.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "yadism: runs YADISM on a coarse grid, about a minute per case (part of the default run)",
+    "extended: four more coarse YADISM cases",
+    "thesis_data: needs the thesis data folder (THESIS_HUB, default ../thesis-hub)",
+    "full_resolution: checks a 40-minute production-grid run against the thesis reference",
+]
+# -rs prints why a test was skipped: the YADISM comparisons skip when the PDF set is not
+# visible to LHAPDF, and a skipped comparison must not be read as a passed one.
+addopts = "-rs -m 'not extended and not full_resolution'"
